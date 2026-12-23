@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nc0 CHess</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        width: 276px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 12px;
+        color: #f5ecff;
+        background:
+          radial-gradient(110% 80% at 0% 0%, rgba(139, 92, 246, 0.2) 0%, transparent 55%),
+          linear-gradient(168deg, #130b24 0%, #080512 100%);
+        padding: 13px;
+        user-select: none;
+        border-top: 2px solid #a855f7;
+      }
+      .hdr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+        margin-bottom: 10px;
+      }
+      .logo {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        border: 1px solid rgba(216, 180, 254, 0.55);
+      }
+      .title {
+        font-weight: 800;
+        font-size: 13px;
+        color: #faf5ff;
+        text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+      }
+      .sub {
+        margin-left: auto;
+        font-size: 10px;
+        color: #c4b5fd;
+        background: rgba(147, 51, 234, 0.25);
+        border: 1px solid rgba(192, 132, 252, 0.4);
+        padding: 1px 7px;
+        border-radius: 999px;
+      }
+      .label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #c4b5fd;
+        margin-bottom: 7px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 11px;
+      }
+      .pill {
+        appearance: none;
+        border: 1px solid rgba(168, 85, 247, 0.32);
+        background: rgba(24, 15, 44, 0.78);
+        color: #e9d5ff;
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 6px 4px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: all 0.15s ease;
+      }
+      .pill:hover {
+        background: rgba(88, 28, 135, 0.5);
+        border-color: rgba(192, 132, 252, 0.65);
+      }
+      .pill.active {
+        background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+        border-color: #d8b4fe;
+        color: #ffffff;
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+      }
+      .tag-preview {
+        background: #7c2424;
+        color: #fff;
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 1px 4px;
+        border-radius: 3px;
+        line-height: 1.2;
+      }
+      .btn {
+        width: 100%;
+        appearance: none;
+        border: 1px solid rgba(192, 132, 252, 0.42);
+        background: rgba(30, 18, 52, 0.82);
+        color: #faf5ff;
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 7px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .btn:hover {
+        background: rgba(88, 28, 135, 0.6);
+        border-color: #d8b4fe;
+      }
+      .opt-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 9px;
+        margin-bottom: 9px;
+        border-radius: 9px;
+        background: rgba(24, 15, 44, 0.78);
+        border: 1px solid rgba(168, 85, 247, 0.34);
+      }
+      .opt-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .opt-title {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #faf5ff;
+      }
+      .opt-sub {
+        font-size: 9.5px;
+        color: #a78bfa;
+      }
+      .opt-btn {
+        appearance: none;
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        background: rgba(30, 18, 52, 0.85);
+        color: #c4b5fd;
+        font: inherit;
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .opt-btn.on {
+        background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+        border-color: #86efac;
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+      }
+      .rating-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .rating-input {
+        flex: 1;
+        min-width: 0;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 7px;
+        border: 1px solid rgba(168, 85, 247, 0.36);
+        background: rgba(18, 11, 34, 0.82);
+        color: #faf5ff;
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        outline: none;
+      }
+      .rating-input:focus {
+        border-color: #c084fc;
+        box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3);
+      }
+      .mini-btn {
+        appearance: none;
+        height: 28px;
+        padding: 0 9px;
+        border-radius: 7px;
+        border: 1px solid rgba(192, 132, 252, 0.45);
+        background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+        color: #fff;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mini-btn.ghost {
+        background: rgba(30, 18, 52, 0.82);
+        border-color: rgba(168, 85, 247, 0.34);
+        color: #c4b5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <img class="logo" src="../icons/icon48.png" alt="" />
+      <span class="title">Nc0 CHESS</span>
+      <span class="sub">Title Badge</span>
+    </div>
+    <div class="label">Pilih Title di Samping Nama</div>
+    <div class="grid" id="titles">
+      <button type="button" class="pill" data-title="">Off</button>
+      <button type="button" class="pill" data-title="GM"><span class="tag-preview">GM</span></button>
+      <button type="button" class="pill" data-title="IM"><span class="tag-preview">IM</span></button>
+      <button type="button" class="pill" data-title="FM"><span class="tag-preview">FM</span></button>
+      <button type="button" class="pill" data-title="NM"><span class="tag-preview">NM</span></button>
+      <button type="button" class="pill" data-title="CM"><span class="tag-preview">CM</span></button>
+      <button type="button" class="pill" data-title="WGM"><span class="tag-preview">WGM</span></button>
+      <button type="button" class="pill" data-title="WIM"><span class="tag-preview">WIM</span></button>
+      <button type="button" class="pill" data-title="WFM"><span class="tag-preview">WFM</span></button>
+    </div>
+    <div class="label">Custom Elo Tampilan</div>
+    <div class="rating-row">
+      <input type="number" class="rating-input" id="customRating" min="100" max="4000" placeholder="Asli (misal 2850)" />
+      <button type="button" class="mini-btn" id="applyRating">Set</button>
+      <button type="button" class="mini-btn ghost" id="resetRating">Reset</button>
+    </div>
+    <div class="opt-row">
+      <div class="opt-info">
+        <span class="opt-title">&#9889; Game Booster</span>
+        <span class="opt-sub">Anti-lag, ringan &amp; hemat GPU</span>
+      </div>
+      <button type="button" class="opt-btn" id="toggleOpt">OFF</button>
+    </div>
+    <button type="button" class="btn" id="togglePanel">Show / Hide Panel</button>
+    <script src="guard.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
